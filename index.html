@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Média IA - Analyse Engagée</title>
+  <style>
+    body { font-family: Arial; max-width: 800px; margin: 40px auto; }
+    textarea { width: 100%; height: 200px; }
+    button { padding: 10px 20px; margin-top: 10px; }
+    #result { margin-top: 20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+<h2>Rédaction Média Engagé</h2>
+
+<textarea id="inputText" placeholder="Collez ici les informations issues des médias..."></textarea>
+<br>
+<button onclick="generateArticle()">Générer l'article</button>
+
+<div id="result"></div>
+
+<script>
+async function generateArticle() {
+
+  const userText = document.getElementById("inputText").value;
+
+  const prompt = `
+Tu es un journaliste engagé à gauche.
+Analyse ces informations provenant de plusieurs médias.
+Identifie les enjeux économiques et sociaux.
+Rédige un article structuré avec :
+- Titre
+- Chapô
+- Analyse économique
+- Analyse politique
+- Conclusion engagée
+
+Informations :
+${userText}
+`;
+
+  const response = await fetch("https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct-v0.2", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer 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",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ inputs: prompt })
+  });
+
+  const data = await response.json();
+  document.getElementById("result").innerText = data[0].generated_text;
+}
+</script>
+
+</body>
+</html>
